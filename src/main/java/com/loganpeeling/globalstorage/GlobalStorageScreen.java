@@ -2,6 +2,7 @@ package com.loganpeeling.globalstorage;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
@@ -50,10 +51,13 @@ public class GlobalStorageScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(Click click, boolean doubled) {
+        double mouseX = click.x();
+        double mouseY = click.y();
+        int button = click.button();
         int col = ((int) mouseX - left) / SLOT;
         int row = ((int) mouseY - top) / SLOT;
-        if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return super.mouseClicked(mouseX, mouseY, button);
+        if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return super.mouseClicked(click, doubled);
         int x = left + col * SLOT;
         int y = top + row * SLOT;
         if (mouseX < x || mouseX >= x + 16 || mouseY < y || mouseY >= y + 16) return true;
@@ -68,7 +72,7 @@ public class GlobalStorageScreen extends Screen {
                 GlobalStorageClient.STORAGE[row * COLS + col] = held.copy();
                 held.setCount(0);
             } else if (!stored.isEmpty() && held.isEmpty()) {
-                client.player.getInventory().setStack(client.player.getInventory().selectedSlot, stored.copy());
+                client.player.getInventory().setStack(client.player.getInventory().getSelectedSlot(), stored.copy());
                 GlobalStorageClient.STORAGE[row * COLS + col] = ItemStack.EMPTY;
             } else if (!stored.isEmpty()) {
                 GlobalStorageClient.STORAGE[row * COLS + col] = held.copy();
