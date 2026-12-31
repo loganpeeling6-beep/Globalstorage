@@ -76,7 +76,7 @@ public class GlobalStorageScreen extends Screen {
                 GlobalStorageClient.STORAGE[row * COLS + col] = ItemStack.EMPTY;
             } else if (!stored.isEmpty()) {
                 GlobalStorageClient.STORAGE[row * COLS + col] = held.copy();
-                client.player.getInventory().setStack(client.player.getInventory().selectedSlot, stored.copy());
+                client.player.getInventory().setStack(client.player.getInventory().getSelectedSlot(), stored.copy());
             }
         } else if (button == 1) {
             if (stored.isEmpty() && !held.isEmpty()) {
@@ -85,7 +85,7 @@ public class GlobalStorageScreen extends Screen {
                 held.decrement(1);
             } else if (!stored.isEmpty() && held.isEmpty()) {
                 ItemStack one = stored.copyWithCount(1);
-                client.player.getInventory().setStack(client.player.getInventory().selectedSlot, one);
+                client.player.getInventory().setStack(client.player.getInventory().getSelectedSlot(), one);
                 stored.decrement(1);
                 if (stored.isEmpty()) GlobalStorageClient.STORAGE[row * COLS + col] = ItemStack.EMPTY;
             } else if (!stored.isEmpty() && ItemStack.areItemsAndComponentsEqual(stored, held)
