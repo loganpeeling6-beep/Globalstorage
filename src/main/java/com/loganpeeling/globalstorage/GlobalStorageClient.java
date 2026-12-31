@@ -71,10 +71,10 @@ public class GlobalStorageClient implements ClientModInitializer {
         try {
             NbtCompound root = NbtIo.read(savePath);
             if (root == null) return;
-            NbtList items = root.getList("Items", NbtCompound.COMPOUND_TYPE);
+            NbtList items = root.getList("Items");
             for (int n = 0; n < items.size(); n++) {
-                NbtCompound entry = items.getCompound(n);
-                int slot = entry.getInt("Slot");
+                NbtCompound entry = items.getCompound(n).orElse(new NbtCompound());
+                int slot = entry.getInt("Slot").orElse(-1);
                 if (slot >= 0 && slot < STORAGE.length) {
                     STORAGE[slot] = ItemStack.CODEC.parse(
                             net.minecraft.nbt.NbtOps.INSTANCE, entry.get("Stack")).getOrThrow();
