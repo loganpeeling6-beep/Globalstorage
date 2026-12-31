@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "globalstorage",
+  "version": "${version}",
+  "name": "Global Storage",
+  "description": "A client-side personal storage with one local save shared across worlds and servers.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.loganpeeling.globalstorage.GlobalStorageClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
