@@ -71,7 +71,7 @@ public class GlobalStorageClient implements ClientModInitializer {
         try {
             NbtCompound root = NbtIo.read(savePath);
             if (root == null) return;
-            NbtList items = root.getList("Items");
+            NbtList items = root.getList("Items").orElse(new NbtList());
             for (int n = 0; n < items.size(); n++) {
                 NbtCompound entry = items.getCompound(n).orElse(new NbtCompound());
                 int slot = entry.getInt("Slot").orElse(-1);
